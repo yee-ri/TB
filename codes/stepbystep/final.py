@@ -816,10 +816,10 @@ class turtlebot():
         self.just_count_frames = 0
 
         if self.direction == 'left':
-            self.turn_time('straight', 0.6, 0.07, 0)
+            self.turn_time('straight', 0.3, 0.07, 0)
             self.turn_time('left', 1, 0.03, 0.35)
         else:
-            self.turn_time('straight', 0.9, 0.07, 0)
+            self.turn_time('straight', 0.4, 0.07, 0)
             self.turn_time('right', 1, 0.03, 0.35)
 
         self.w_count = 0
@@ -1406,6 +1406,7 @@ class turtlebot():
                     diff_x = 0.0
 
                 self.step8_last_valid_time = now
+
             if self.speed==1: #gate bar 포착되면 속도 늦추는 거임
                 Kp=0.15
                 Kd=0.2
@@ -1446,12 +1447,14 @@ class turtlebot():
                     Kd=0.5 #0.2
                     linear=26.0 #23
                     max_angular=50.0
+
                 elif self.step ==8 :
                     rospy.loginfo("imhere")
-                    Kp=0.13
-                    Kd=0.08 #0.2
-                    linear=11.0 #23
+                    Kp=0.14
+                    Kd=0.3 #0.2
+                    linear=26.0 #23
                     max_angular=50.0
+
                 elif self.step ==2:
                     Kp=0.15 #0.15
                     Kd=0.008 #0.008
@@ -1461,7 +1464,7 @@ class turtlebot():
                 else:
                     Kp=0.2#0.23 -> 0.17 ->0.10
                     Kd=2.0#0.008 -> 0.0025 ->0.4
-                    linear=40.0 #22.0 ->30
+                    linear=70.0 #22.0 ->30
                     max_angular=85.0 #0.85 ->95 ->85
 
             if self.step in (1, 1.1, 1.2) and self.start_time is not None:
@@ -1886,7 +1889,7 @@ class turtlebot():
         elif self.step == 2: # straight find --> turn detect reset for obstacle !!~!~!~
             # self.turn_detect='left'
             # step 1에서 결정한 self.direction을 유지합니다.
-            self.straight = self.just_count(image,250) #6
+            self.straight = self.just_count(image,220) #6
             if self.straight:
                 self.turn_detect = 'straight'#None
                 self.turn_direction = 'straight'
